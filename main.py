@@ -52,7 +52,7 @@ if file:
     filter = st.selectbox('Filter by:', options=['Gap Length', 'Contains Date'])
 
     match filter:
-        
+
         case 'Contains Date':
             date = st.date_input('Show gaps that contain date:', value=gaps['Gap_Start'].min())
             do_adjust = st.checkbox('Adjust Open_Nights to reflect the selected date as the Gap_Start date?', value=False)
@@ -73,4 +73,4 @@ if file:
         case _:
             pass
 
-    filtered_gaps
+    st.dataframe(filtered_gaps, hide_index=True)
